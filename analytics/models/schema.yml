@@ -53,3 +53,22 @@ models:
         description: "Location string from the posting"
       - name: postings
         description: "Total postings tied to that location"
+
+  - name: monthly_summary
+    description: "Monthly total postings, remote postings, and remote share percentage"
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: month
+        description: "First day of the scrape month"
+        data_tests:
+          - unique
+          - not_null
+      - name: total_postings
+        description: "All postings scraped in that month"
+      - name: remote_postings
+        description: "Postings flagged as work from home in that month"
+      - name: pct_remote
+        description: "Percentage of postings that are remote (0 to 100, rounded to 1 decimal)"
