@@ -1,0 +1,55 @@
+      
+models:
+  - name: job_postings
+    description: "Cleaned job postings"
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: job_id
+        description: "The scraper's posting ID. Re-scraped postings repeat it."
+      - name: job_title
+        description: "Title as listed on the posting"
+        data_tests:
+          - not_null
+      - name: search_term
+        description: "Role keyword the scraper queried (e.g. Data Engineer)"
+      - name: company_name
+        description: "Hiring company"
+      - name: job_location
+        description: "Location string from the posting"
+      - name: job_via
+        description: "Job board or platform that served the posting"
+      - name: job_schedule_type
+        description: "Full-time, Part-time, Contractor, etc."
+      - name: job_work_from_home
+        description: "True when the posting is flagged remote"
+      - name: search_date
+        description: "Date the posting was scraped"
+
+  - name: jobs_per_month
+    description: "Monthly posting counts by search role"
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: month
+        description: "First day of the scrape month"
+      - name: role
+        description: "Search term role bucket"
+      - name: postings
+        description: "Row count of postings in that month and role"
+
+  - name: top_locations
+    description: "Top 10 job locations by posting volume"
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: job_location
+        description: "Location string from the posting"
+      - name: postings
+        description: "Total postings tied to that location"
