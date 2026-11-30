@@ -37,6 +37,8 @@ models:
     columns:
       - name: month
         description: "First day of the scrape month"
+        data_tests:
+          - not_null
       - name: role
         description: "Search term role bucket"
       - name: postings
