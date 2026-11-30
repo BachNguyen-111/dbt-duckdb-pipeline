@@ -16,7 +16,8 @@ logs/
 #dbt generated files
 .user.yml
 
-# generated dbt docs (keep only docs/index.html)
+# generated dbt docs (built and deployed by GitHub Actions)
 analytics/docs/
-docs/*
-!docs/index.html
+analytics/docs_build/
+analytics/site/
+docs/

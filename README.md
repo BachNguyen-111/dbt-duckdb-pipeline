@@ -12,7 +12,7 @@ A public **dbt** and **DuckDB** data pipeline. It ingests over 840,000 real-worl
 | :--- | :--- | :--- |
 | **dbt Pipeline** | A staging view and 3 analytical mart tables, built with Jinja `ref()` and `source()` | [`analytics/models/`](analytics/models/) |
 | **Data Tests** | Schema tests (`not_null`, `unique`) enforced during `dbt build` | [`analytics/models/schema.yml`](analytics/models/schema.yml) |
-| **Documentation** | Descriptions for every model and column, a generated data catalog, and a lineage graph | [`analytics/models/schema.yml`](analytics/models/schema.yml) |
+| **Hosted dbt Docs** | Data catalog and interactive lineage graph, rebuilt by CI and deployed to GitHub Pages | [Live Docs Site](https://bachnguyen-111.github.io/dbt-duckdb-pipeline/) |
 | **CI/CD Automation** | GitHub Actions workflow that rebuilds and tests the warehouse on every push and weekly | [`.github/workflows/dbt_build.yml`](.github/workflows/dbt_build.yml) |
 | **Environment Separation** | Separate `dev` (1 thread, `dev.duckdb`) and `prod` (4 threads, `prod.duckdb`) targets; CI always builds `prod` | [`ci/profiles.yml`](ci/profiles.yml) |
 | **Published Warehouse** | The `prod.duckdb` file, published to GitHub Releases after every successful build | [Releases](https://github.com/BachNguyen-111/dbt-duckdb-pipeline/releases/tag/warehouse) |
@@ -46,6 +46,7 @@ The raw monthly Parquet files are downloaded from GitHub Releases. A staging vie
   2. Download the 12 monthly raw Parquet files with `scripts/download_data.py`.
   3. Run `dbt build --profiles-dir ../ci` against the 4-thread `prod` target.
   4. Publish the tested `prod.duckdb` file to the `warehouse` GitHub Release, replacing the previous build.
+  5. Run `dbt docs generate` and deploy the docs site to [GitHub Pages](https://bachnguyen-111.github.io/dbt-duckdb-pipeline/).
 
 ## Query the Live Warehouse Yourself
 

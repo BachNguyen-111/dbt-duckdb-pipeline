@@ -3,13 +3,21 @@ on:
   push:
     branches: [master]
   schedule:
-    - cron: '17 6 * * 1'  #6:17am Monday
-  workflow_dispatch: #manual run button 
+    - cron: '17 6 * * 1'  #6:17 UTC Monday
+  workflow_dispatch: #manual run button
 permissions:
   contents: write    #let workflow update the release
+  pages: write       #let workflow deploy to GitHub Pages
+  id-token: write    #required by deploy-pages to verify the deployment
+concurrency:
+  group: pages       #don't run two deploys at the same time
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
        - uses: actions/checkout@v4
        - uses: astral-sh/setup-uv@v5
@@ -22,3 +30,15 @@ jobs:
           gh release upload warehouse data/prod.duckdb --clobber
          env:
           GH_TOKEN: ${{ github.token }}
+
+       # build the docs site and keep only the files the page needs
+       - run: |
+          uv run dbt docs generate --profiles-dir ../ci --target-path docs_build
+          mkdir -p site
+          cp -r docs_build/index.html docs_build/assets docs_build/info_schema site/
+         working-directory: analytics
+       - uses: actions/upload-pages-artifact@v3
+         with:
+          path: analytics/site
+       - id: deployment
+         uses: actions/deploy-pages@v4
