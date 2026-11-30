@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 authors = [
-    { name = "Viet Bach Nguyen", email = "vnguy31@gmu.edu" }
+    { name = "Viet Bach Nguyen", email = "196550830+BachNguyen-111@users.noreply.github.com" }
 ]
 requires-python = ">=3.12"
 dependencies = [
